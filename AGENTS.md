@@ -30,4 +30,5 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## App scope
-- Currently a landing page only: no database reads/writes and no sign-in in app code. Why: user asked to pause those features.
+- Sign-in is username + password only (synthetic email from src/lib/username.ts, auto-confirm on, no social providers). Why: user wants no email or social login.
+- Invitations are read/written from the browser via the Supabase client under RLS. Why: simple owner-only CRUD.

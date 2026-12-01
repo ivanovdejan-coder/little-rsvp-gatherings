@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
 import { InvitationCard } from "@/components/InvitationCard";
 import { SiteHeader } from "@/components/SiteHeader";
@@ -23,7 +23,7 @@ function Index() {
   return (
     <div className="min-h-screen bg-background">
       <SiteHeader>
-        <Button asChild><a href="#how">How it works</a></Button>
+        <Button asChild><Link to="/auth">Sign in</Link></Button>
       </SiteHeader>
       <main className="mx-auto grid max-w-6xl gap-12 px-4 py-16 lg:grid-cols-2 lg:items-center lg:py-24">
         <div>
@@ -35,7 +35,7 @@ function Index() {
             Add your event details, pick one of two invitation styles, and share a link. Guests reply in seconds — you see exactly who's coming.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Button asChild size="lg"><a href="#how">See how it works</a></Button>
+            <Button asChild size="lg"><Link to="/auth">Create an invitation</Link></Button>
           </div>
           <ol id="how" className="mt-12 grid gap-4 text-sm sm:grid-cols-3">
             {["Add event details", "Choose a template", "Share & track RSVPs"].map((t, i) => (

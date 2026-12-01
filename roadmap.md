@@ -1,4 +1,6 @@
 # Roadmap
 
-- [x] Simple landing page only (no database, no sign-in) — per latest request
-- [ ] Later: sign-in, event creation, sharing and RSVPs (paused by user)
+- [x] Landing page
+- [x] Username + password sign-in
+- [x] Create simple invitation (name, title, date)
+- [ ] Later: public sharing and RSVPs (not requested yet)
