@@ -28,3 +28,6 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## App scope
+- Currently a landing page only: no database reads/writes and no sign-in in app code. Why: user asked to pause those features.
