@@ -46,11 +46,11 @@ function Index() {
             ))}
           </ol>
         </div>
-        <div className="relative">
+        <div className="flex flex-col items-end">
           <InvitationCard template="classic" title="Ana & Marko" hostName="the Petrov family" location="Villa Rosa, Lake Ohrid"
-            description="Join us for an evening of dinner, dancing and celebration." startsAt={sampleDate} className="rotate-[-2deg]" />
+            description="Join us for an evening of dinner, dancing and celebration." startsAt={sampleDate} className="w-full rotate-[-2deg]" />
           <InvitationCard template="modern" title="Launch Night" hostName="Studio North" location="Warehouse 9" description=""
-            startsAt={sampleDate} className="absolute -bottom-10 -right-2 hidden w-72 rotate-[4deg] scale-90 shadow-xl sm:block" />
+            startsAt={sampleDate} className="-mt-12 w-80 rotate-[3deg] shadow-xl" />
         </div>
       </main>
     </div>
