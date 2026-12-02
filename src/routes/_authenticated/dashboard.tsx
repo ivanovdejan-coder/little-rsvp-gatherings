@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { SiteHeader } from "@/components/SiteHeader";
-import { formatEventDate } from "@/lib/events";
+import { formatEventDate, summarizeRsvps } from "@/lib/events";
 
 export const Route = createFileRoute("/_authenticated/dashboard")({
   head: () => ({ meta: [{ title: "My invitations — Gather" }, { name: "robots", content: "noindex" }] }),
@@ -29,7 +29,7 @@ function Dashboard() {
   const events = useQuery({
     queryKey: ["events"],
     queryFn: async () => {
-      const { data, error } = await supabase.from("events").select("id,title,host_name,starts_at").order("starts_at");
+      const { data, error } = await supabase.from("events").select("id,title,host_name,starts_at,is_public,rsvps(status,guests)").order("starts_at");
       if (error) throw error;
       return data;
     },
@@ -43,6 +43,19 @@ function Dashboard() {
     onSuccess: () => { setForm({ host_name: "", title: "", date: "" }); qc.invalidateQueries({ queryKey: ["events"] }); toast.success("Invitation created"); },
     onError: () => toast.error("Couldn't save the invitation"),
   });
+
+  const share = useMutation({
+    mutationFn: async (v: { id: string; is_public: boolean }) => {
+      const { error } = await supabase.from("events").update({ is_public: v.is_public }).eq("id", v.id);
+      if (error) throw error;
+    },
+    onSuccess: (_d, v) => { qc.invalidateQueries({ queryKey: ["events"] }); toast.success(v.is_public ? "Invitation is now public" : "Invitation is private again"); },
+    onError: () => toast.error("Couldn't change sharing"),
+  });
+
+  function copyLink(id: string) {
+    navigator.clipboard.writeText(`${window.location.origin}/invite/${id}`).then(() => toast.success("Link copied"), () => toast.error("Couldn't copy the link"));
+  }
 
   function submit(e: React.FormEvent) {
     e.preventDefault();
@@ -82,6 +95,18 @@ function Dashboard() {
                 <h3 className="mt-2 break-words font-display text-2xl font-semibold">{ev.title}</h3>
                 <p className="mt-1 text-sm text-muted-foreground">hosted by {ev.host_name}</p>
                 <p className="mt-3 text-sm">{formatEventDate(ev.starts_at)}</p>
+                {(() => { const c = summarizeRsvps(ev.rsvps ?? []); return (
+                  <div className="mt-4 grid grid-cols-3 gap-2 text-sm" aria-label="Replies">
+                    <div className="rounded-lg bg-muted p-2"><p className="text-lg font-semibold">{c.yes}</p><p className="text-muted-foreground">Going</p></div>
+                    <div className="rounded-lg bg-muted p-2"><p className="text-lg font-semibold">{c.maybe}</p><p className="text-muted-foreground">Maybe</p></div>
+                    <div className="rounded-lg bg-muted p-2"><p className="text-lg font-semibold">{c.no}</p><p className="text-muted-foreground">Can't go</p></div>
+                    <p className="col-span-3 text-muted-foreground">{c.people} {c.people === 1 ? "person" : "people"} coming in total</p>
+                  </div>); })()}
+                <div className="mt-4 flex flex-wrap justify-center gap-2">
+                  <Button size="sm" variant={ev.is_public ? "outline" : "default"} disabled={share.isPending}
+                    onClick={() => share.mutate({ id: ev.id, is_public: !ev.is_public })}>{ev.is_public ? "Make private" : "Share publicly"}</Button>
+                  {ev.is_public && <Button size="sm" variant="outline" onClick={() => copyLink(ev.id)}>Copy link</Button>}
+                </div>
               </li>
             ))}
           </ul>
