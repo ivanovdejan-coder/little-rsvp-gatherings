@@ -1,14 +1,16 @@
-# Welcome to your Lovable project
+# Little Rsvp Gatherings
+
+Let's make an event application website where users can login and create details for their event. There is like just 2 templates they can choose from, and when they decide to share make the invitation public, users will be able to RSVP to their invitation, and they should be able to... the owners of the account to see um... how many users will have RSVP'd, the result
 
 This project was built with [Lovable](https://lovable.dev).
 
 ## Build with Lovable
 
-Open your project in the [Lovable editor](https://lovable.dev) and keep building.
+Continue developing this project in the [Lovable editor](https://lovable.dev/projects/6751ea4b-cfa1-4ddc-b4b0-83aebd29c68f).
 
 - **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: connect the project to GitHub and every change made in Lovable is committed straight to your repository.
-- **Full ownership**: this code is yours. Push to your repository and your changes sync back into Lovable, ready for your next prompt.
+- **Stay in sync**: every change made in Lovable is committed straight to this repository.
+- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
 
 ## Development
 
@@ -20,10 +22,3 @@ cd <repository-name>
 npm i
 npm run dev
 ```
-
-## Built with
-
-- TanStack Start
-- TypeScript
-- React
-- Tailwind CSS
