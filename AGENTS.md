@@ -30,5 +30,5 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## App scope
-- Sign-in is username + password only (synthetic email from src/lib/username.ts, auto-confirm on, no social providers). Why: user wants no email or social login.
+- Register with real email through Supabase Auth and wait for a null-session confirmation state; keep synthetic email mapping only for legacy username sign-in. Why: confirmation must use a deliverable address without exposing account emails through public profile lookups.
 - Invitations are read/written from the browser via the Supabase client under RLS. Why: simple owner-only CRUD.

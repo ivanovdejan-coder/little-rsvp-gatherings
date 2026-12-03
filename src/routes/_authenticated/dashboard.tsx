@@ -11,7 +11,15 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { formatEventDate, summarizeRsvps } from "@/lib/events";
 
 export const Route = createFileRoute("/_authenticated/dashboard")({
-  head: () => ({ meta: [{ title: "My invitations — Gather" }, { name: "robots", content: "noindex" }] }),
+  head: () => ({ meta: [
+    { title: "My invitations — Gather" },
+    { name: "description", content: "Manage your Gather invitations and guest responses." },
+    { property: "og:title", content: "My invitations — Gather" },
+    { property: "og:description", content: "Manage event invitations and see who's coming." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
+    { name: "robots", content: "noindex" },
+  ] }),
   component: Dashboard,
 });
 

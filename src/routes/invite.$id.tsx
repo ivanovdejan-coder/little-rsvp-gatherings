@@ -13,7 +13,14 @@ import type { TemplateId } from "@/lib/events";
 
 export const Route = createFileRoute("/invite/$id")({
   ssr: false,
-  head: () => ({ meta: [{ title: "You're invited — Gather" }] }),
+  head: () => ({ meta: [
+    { title: "You're invited — Gather" },
+    { name: "description", content: "View your Gather invitation and reply to the host." },
+    { property: "og:title", content: "You're invited — Gather" },
+    { property: "og:description", content: "View your invitation and let the host know whether you're coming." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
+  ] }),
   component: InvitePage,
 });
 
